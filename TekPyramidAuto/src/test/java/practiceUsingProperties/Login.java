@@ -14,7 +14,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 
 public class Login {
 
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) throws IOException, InterruptedException {
 		// TODO Auto-generated method stub
 
 		FileInputStream fis = new FileInputStream(".\\src\\test\\resources\\CommonData.properties");
@@ -48,7 +48,7 @@ public class Login {
 		driver.findElement(By.id("user-name")).sendKeys(UN);
 		driver.findElement(By.id("password")).sendKeys(PWD);
 		driver.findElement(By.id("login-button")).click();
-		
+		Thread.sleep(2000);
 		//validation
 		@Nullable
 		String expTitle = driver.getTitle();
